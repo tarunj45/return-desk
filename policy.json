@@ -1,0 +1,12 @@
+{
+  "version":"shop-v1",
+  "min_age_hours":24,
+  "window_hours":48,
+  "max_attempts":3,
+  "template":"Hi! Is your service request now resolved? Reply YES, NO for help, or STOP to opt out.",
+  "training":{
+    "resolved":["yes","yes fixed","it works now","all done","issue resolved","fixed thanks","sorted","problem solved","okay now","working perfectly"],
+    "help":["no","no still broken","need help","still waiting","not working","not resolved","please call","issue remains","failed again","same problem"],
+    "stop":["stop","unsubscribe","remove me","do not contact","no messages","please stop","leave me alone","cancel messages"]
+  }
+}

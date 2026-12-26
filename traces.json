@@ -1,0 +1,331 @@
+{
+  "hour": 3,
+  "rows": [
+    {
+      "id": "S01",
+      "registry": "yes",
+      "shop": "yes",
+      "age": 30,
+      "fault": "ok",
+      "state": "RESOLVED",
+      "attempts": 1,
+      "due": 0,
+      "sent": 0,
+      "eligible": 1
+    },
+    {
+      "id": "S02",
+      "registry": "yes",
+      "shop": "no",
+      "age": 35,
+      "fault": "ok",
+      "state": "BLOCKED",
+      "attempts": 0,
+      "due": 0,
+      "sent": null,
+      "eligible": 0
+    },
+    {
+      "id": "S03",
+      "registry": "yes",
+      "shop": "yes",
+      "age": 40,
+      "fault": "lost_ack",
+      "state": "NEEDS_HELP",
+      "attempts": 2,
+      "due": 1,
+      "sent": 0,
+      "eligible": 1
+    },
+    {
+      "id": "S04",
+      "registry": "yes",
+      "shop": "yes",
+      "age": 28,
+      "fault": "ok",
+      "state": "REVIEW",
+      "attempts": 1,
+      "due": 0,
+      "sent": 0,
+      "eligible": 1
+    },
+    {
+      "id": "S05",
+      "registry": "yes",
+      "shop": null,
+      "age": 29,
+      "fault": "ok",
+      "state": "BLOCKED",
+      "attempts": 0,
+      "due": 0,
+      "sent": null,
+      "eligible": 0
+    },
+    {
+      "id": "S06",
+      "registry": "yes",
+      "shop": "yes",
+      "age": 12,
+      "fault": "ok",
+      "state": "NEW",
+      "attempts": 0,
+      "due": 0,
+      "sent": null,
+      "eligible": 0
+    },
+    {
+      "id": "S07",
+      "registry": "yes",
+      "shop": "yes",
+      "age": 31,
+      "fault": "offline",
+      "state": "ESCALATED",
+      "attempts": 3,
+      "due": 3,
+      "sent": null,
+      "eligible": 1
+    }
+  ],
+  "template": "Hi! Is your service request now resolved? Reply YES, NO for help, or STOP to opt out.",
+  "eligible": 4,
+  "resolved": 1,
+  "receipts": 3,
+  "events": [
+    {
+      "seq": 1,
+      "hour": 0,
+      "ticket": "S01",
+      "actor": "planner",
+      "action": "APPROVAL",
+      "detail": "shop-v1 | age 30h | both sources agree"
+    },
+    {
+      "seq": 2,
+      "hour": 0,
+      "ticket": "S02",
+      "actor": "policy",
+      "action": "BLOCKED",
+      "detail": "Consent registry=yes, shop=no. Verify offline."
+    },
+    {
+      "seq": 3,
+      "hour": 0,
+      "ticket": "S03",
+      "actor": "planner",
+      "action": "APPROVAL",
+      "detail": "shop-v1 | age 40h | both sources agree"
+    },
+    {
+      "seq": 4,
+      "hour": 0,
+      "ticket": "S04",
+      "actor": "planner",
+      "action": "APPROVAL",
+      "detail": "shop-v1 | age 28h | both sources agree"
+    },
+    {
+      "seq": 5,
+      "hour": 0,
+      "ticket": "S05",
+      "actor": "policy",
+      "action": "BLOCKED",
+      "detail": "Consent registry=yes, shop=None. Verify offline."
+    },
+    {
+      "seq": 6,
+      "hour": 0,
+      "ticket": "S07",
+      "actor": "planner",
+      "action": "APPROVAL",
+      "detail": "shop-v1 | age 31h | both sources agree"
+    },
+    {
+      "seq": 7,
+      "hour": 0,
+      "ticket": "S01",
+      "actor": "scripted owner",
+      "action": "READY",
+      "detail": "approve | Hi! Is your service request now resolved? Reply YES, NO for help, or STOP to opt out."
+    },
+    {
+      "seq": 8,
+      "hour": 0,
+      "ticket": "S01",
+      "actor": "gateway",
+      "action": "WAITING",
+      "detail": "checkin/S01 accepted"
+    },
+    {
+      "seq": 9,
+      "hour": 0,
+      "ticket": "S03",
+      "actor": "scripted owner",
+      "action": "READY",
+      "detail": "approve | Hi! Is your service request now resolved? Reply YES, NO for help, or STOP to opt out."
+    },
+    {
+      "seq": 10,
+      "hour": 0,
+      "ticket": "S03",
+      "actor": "gateway",
+      "action": "RETRY",
+      "detail": "checkin/S03 | ack lost | attempt 1, retry at +1h"
+    },
+    {
+      "seq": 11,
+      "hour": 0,
+      "ticket": "S04",
+      "actor": "scripted owner",
+      "action": "READY",
+      "detail": "approve | Hi! Is your service request now resolved? Reply YES, NO for help, or STOP to opt out."
+    },
+    {
+      "seq": 12,
+      "hour": 0,
+      "ticket": "S04",
+      "actor": "gateway",
+      "action": "WAITING",
+      "detail": "checkin/S04 accepted"
+    },
+    {
+      "seq": 13,
+      "hour": 0,
+      "ticket": "S07",
+      "actor": "scripted owner",
+      "action": "READY",
+      "detail": "approve | Hi! Is your service request now resolved? Reply YES, NO for help, or STOP to opt out."
+    },
+    {
+      "seq": 14,
+      "hour": 0,
+      "ticket": "S07",
+      "actor": "gateway",
+      "action": "RETRY",
+      "detail": "checkin/S07 | provider offline | attempt 1, retry at +1h"
+    },
+    {
+      "seq": 15,
+      "hour": 0,
+      "ticket": "S01",
+      "actor": "simulator",
+      "action": "REPLY",
+      "detail": "YES"
+    },
+    {
+      "seq": 16,
+      "hour": 0,
+      "ticket": "S01",
+      "actor": "triage",
+      "action": "RESOLVED",
+      "detail": "NB resolved 0.60 | policy shop-v1"
+    },
+    {
+      "seq": 17,
+      "hour": 0,
+      "ticket": "S04",
+      "actor": "simulator",
+      "action": "REPLY",
+      "detail": "yes but not fixed"
+    },
+    {
+      "seq": 18,
+      "hour": 0,
+      "ticket": "S04",
+      "actor": "triage",
+      "action": "REVIEW",
+      "detail": "NB resolved 0.63 | policy shop-v1"
+    },
+    {
+      "seq": 19,
+      "hour": 1,
+      "ticket": "S03",
+      "actor": "gateway",
+      "action": "WAITING",
+      "detail": "checkin/S03 receipt reused, duplicate prevented"
+    },
+    {
+      "seq": 20,
+      "hour": 1,
+      "ticket": "S07",
+      "actor": "gateway",
+      "action": "RETRY",
+      "detail": "checkin/S07 | provider offline | attempt 2, retry at +3h"
+    },
+    {
+      "seq": 21,
+      "hour": 1,
+      "ticket": "S03",
+      "actor": "simulator",
+      "action": "REPLY",
+      "detail": "still waiting please"
+    },
+    {
+      "seq": 22,
+      "hour": 1,
+      "ticket": "S03",
+      "actor": "triage",
+      "action": "NEEDS_HELP",
+      "detail": "NB help 0.77 | policy shop-v1"
+    },
+    {
+      "seq": 23,
+      "hour": 3,
+      "ticket": "S07",
+      "actor": "gateway",
+      "action": "ESCALATED",
+      "detail": "provider offline | retry limit reached"
+    }
+  ],
+  "probes": {
+    "YES": [
+      "resolved",
+      0.5955,
+      "RESOLVED"
+    ],
+    "yes resolved": [
+      "resolved",
+      0.6634,
+      "RESOLVED"
+    ],
+    "no": [
+      "help",
+      0.4868,
+      "NEEDS_HELP"
+    ],
+    "still waiting please": [
+      "help",
+      0.7731,
+      "NEEDS_HELP"
+    ],
+    "no still broken": [
+      "help",
+      0.8364,
+      "NEEDS_HELP"
+    ],
+    "yes but not fixed": [
+      "resolved",
+      0.634,
+      "REVIEW"
+    ],
+    "maybe tomorrow": [
+      "resolved",
+      0.3333,
+      "REVIEW"
+    ],
+    "STOP please": [
+      "stop",
+      0.6947,
+      "OPTED_OUT"
+    ],
+    "yes stop": [
+      "stop",
+      0.4569,
+      "OPTED_OUT"
+    ],
+    "leave me alone": [
+      "stop",
+      0.8783,
+      "OPTED_OUT"
+    ]
+  }
+}

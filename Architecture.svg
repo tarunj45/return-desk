@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#38816b"/></marker></defs>
+<rect width="1200" height="850" fill="#f4f7f4"/>
+<style>text{font:18px 'Segoe UI',Arial,sans-serif;fill:#27433c}.h{font-size:23px;font-weight:bold}.k{font-size:16px;letter-spacing:2px;fill:#227159;font-weight:bold}.l{fill:none;stroke:#38816b;stroke-width:3;marker-end:url(#a)}.box{fill:white;stroke:#c7dcd3;stroke-width:2}</style>
+<text x="50" y="51" class="k">RETURN DESK   /   SYSTEM DESIGN</text>
+<text x="50" y="100" style="font-size:37px;font-weight:bold">One check-in per service request</text>
+<g class="box"><rect x="50" y="150" width="320" height="152" rx="16"/><rect x="440" y="150" width="320" height="152" rx="16"/><rect x="830" y="150" width="320" height="152" rx="16" style="fill:#fff5dd"/>
+<rect x="830" y="390" width="320" height="162" rx="16"/><rect x="440" y="390" width="320" height="162" rx="16"/><rect x="50" y="390" width="320" height="162" rx="16"/></g>
+<path class="l" d="M370 225H435"/><path class="l" d="M760 225H825"/><path class="l" d="M990 302V385"/><path class="l" d="M830 470H765"/><path class="l" d="M440 470H375"/>
+<text x="72" y="191" class="h">01   Context</text><text x="72" y="230">Ticket age + consent sources</text><text x="72" y="261">Policy document + examples</text>
+<text x="462" y="191" class="h">02   Planner</text><text x="462" y="230">Age ≥ 24h and two yes votes</text><text x="462" y="261">Missing or conflicting → block</text>
+<text x="852" y="191" class="h">03   Shop owner</text><text x="852" y="230">Approve exact text or reject</text><text x="852" y="261">Dashboard or terminal</text>
+<text x="852" y="432" class="h">04   Dispatcher</text><text x="852" y="469">Recheck consent and policy</text><text x="852" y="497">Simulated gateway + retry</text><text x="852" y="525">Three failures → escalate</text>
+<text x="462" y="432" class="h">05   Reply triage</text><text x="462" y="469">Local Naive Bayes + rules</text><text x="462" y="497">STOP → suppress contact</text><text x="462" y="525">Uncertain → owner review</text>
+<text x="72" y="432" class="h">06   Monitor</text><text x="72" y="469">Explicit YES → confirmed</text><text x="72" y="497">No reply in 48h → expire</text><text x="72" y="525">Confirmed ÷ eligible</text>
+<path class="l" d="M210 552V626" marker-start="url(#a)"/><path class="l" d="M600 552V626" marker-start="url(#a)"/><path class="l" d="M990 552V626" marker-start="url(#a)"/>
+<rect x="50" y="632" width="1100" height="159" rx="18" fill="#123b35"/>
+<text x="78" y="676" class="h" style="fill:white">Durable state   /   SQLite</text>
+<text x="78" y="719" style="fill:white">desk.db   •   tickets → events, approvals, deadlines, attempts and simulated clock</text>
+<text x="78" y="757" style="fill:white">provider.db   •   unique receipt per checkin/ticket ID, committed independently for crash recovery</text></svg>
